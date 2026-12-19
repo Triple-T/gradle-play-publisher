@@ -184,8 +184,8 @@ internal class DefaultPlayPublisher(
         var token: String? = null
         do {
             val response = publisher.monetization().onetimeproducts().list(appId).withPageToken(token).execute()
-            products += response.oneTimeProducts.orEmpty()
-            token = response.nextPageToken
+            products += response?.oneTimeProducts.orEmpty()
+            token = response?.nextPageToken
         } while (token != null)
 
         return products.map {
